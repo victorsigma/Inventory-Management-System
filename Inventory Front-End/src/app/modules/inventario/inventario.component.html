@@ -1,0 +1,150 @@
+<app-navbar></app-navbar>
+
+<div class="container-fluid p-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0"><i class="fa-solid fa-box"></i> Inventario</h4>
+        <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#modalAgregar">
+            <i class="fa-solid fa-plus"></i> Agregar producto
+        </button>
+    </div>
+
+    <div class="alert alert-danger py-2" *ngIf="errorMessage">
+        <i class="fa-solid fa-circle-exclamation me-2"></i>{{ errorMessage }}
+    </div>
+
+    <!-- Filtro por estatus -->
+    <div class="mb-3">
+        <div class="btn-group">
+            <button class="btn btn-outline-dark active" [class.active]="estadoListado == 'todos'" (click)="cambiarEstadoListado('todos')">Todos</button>
+            <button class="btn btn-outline-dark" [class.active]="estadoListado == 'activos'" (click)="cambiarEstadoListado('activos')">Activos</button>
+            <button class="btn btn-outline-dark" [class.active]="estadoListado == 'inactivos'" (click)="cambiarEstadoListado('inactivos')">Inactivos</button>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Cantidad</th>
+                        <th>Estatus</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let producto of productos">
+                        <td>{{ producto.idProducto }}</td>
+                        <td>{{ producto.nombre }}</td>
+                        <td>{{ producto.cantidad }}</td>
+                        <td>
+                            <span class="badge" [ngClass]="producto.estatus ? 'bg-success' : 'bg-danger'">
+                                {{ producto.estatus ? 'Activo' : 'Inactivo' }}
+                            </span>
+                        </td>
+                        <td>
+                            <!-- Entrada -->
+                            <button class="btn btn-sm btn-outline-success me-1" (click)="seleccionarProducto(producto)"
+                                title="Entrada" data-bs-toggle="modal" data-bs-target="#modalEntrada">
+                                <i class="fa-solid fa-circle-arrow-up"></i>
+                            </button>
+                            <!-- Dar de baja / activar -->
+                            <button class="btn btn-sm me-1" (click)="cambiarEstatus(producto.idProducto)"
+                                [ngClass]="producto.estatus ? 'btn-outline-danger' : 'btn-outline-primary'"
+                                [title]="producto.estatus ? 'Dar de baja' : 'Activar'">
+                                <i class="fa-solid" [ngClass]="producto.estatus ? 'fa-circle-minus' : 'fa-circle-check'"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <!-- Sin productos -->
+                    <tr *ngIf="productos.length === 0">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            <i class="fa-solid fa-circle-exclamation"></i> 
+                            No hay productos registrados
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Agregar producto -->
+<div class="modal fade" id="modalAgregar" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form [formGroup]="formAggregar" (ngSubmit)="agregarProducto()">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agregar producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nombre</label>
+                        <input type="text" class="form-control" formControlName="nombre"
+                            placeholder="Nombre del producto"
+                            [class.is-invalid]="formAggregar.get('nombre')?.invalid && formAggregar.get('nombre')?.touched" />
+                        <div class="invalid-feedback">
+                            El nombre es requerido
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger py-2" *ngIf="errorMessage">
+                        <i class="fa-solid fa-circle-exclamation me-2"></i>{{ errorMessage }}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-dark">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Entrada de inventario -->
+<div class="modal fade" id="modalEntrada" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form [formGroup]="formEntrada" (ngSubmit)="entrada()">
+                <div class="modal-header">
+                    <h5 class="modal-title">Entrada de inventario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="alert alert-secondary py-2 mb-3" *ngIf="productoSeleccionado">
+                        <strong>Producto:</strong> {{ productoSeleccionado.nombre }} <br>
+                        <strong>Cantidad actual:</strong> {{ productoSeleccionado.cantidad }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Cantidad</label>
+                        <input type="number" class="form-control" formControlName="cantidad"
+                            placeholder="0" min="1"
+                            [class.is-invalid]="formEntrada.get('cantidad')?.invalid && formEntrada.get('cantidad')?.touched" />
+                        <div class="invalid-feedback">
+                            La cantidad debe ser mayor a 0
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger py-2" *ngIf="errorMessage">
+                        <i class="fa-solid fa-circle-exclamation me-2"></i>{{ errorMessage }}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

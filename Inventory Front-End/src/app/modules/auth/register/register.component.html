@@ -1,0 +1,93 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+    <div class="card shadow" style="width: 400px;">
+        <div class="card-body p-4">
+
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <i class="fa-solid fa-box fs-1 text-dark"></i>
+                <h4 class="mt-2 fw-bold">Sistema de Inventario</h4>
+                <p class="text-muted small">Crear nueva cuenta</p>
+            </div>
+
+            <!-- Form -->
+            <form [formGroup]="form" (ngSubmit)="register()">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nombre</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" class="form-control" formControlName="nombre" placeholder="Nombre completo"
+                            [class.is-invalid]="nombre?.invalid && nombre?.touched" />
+                        <div class="invalid-feedback">
+                            <span *ngIf="nombre?.errors?.['required']">El nombre es requerido</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Correo</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-at"></i></span>
+                        <input type="email" class="form-control" formControlName="correo" placeholder="correo@ejemplo.com"
+                            [class.is-invalid]="correo?.invalid && correo?.touched" />
+                        <div class="invalid-feedback">
+                            <span *ngIf="correo?.errors?.['required']">El correo es requerido</span>
+                            <span *ngIf="correo?.errors?.['email']">El correo no es válido</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-key"></i></span>
+                        <input type="password" class="form-control" formControlName="password" placeholder="••••••••"
+                            [class.is-invalid]="password?.invalid && password?.touched" />
+                        <div class="invalid-feedback">
+                            <span *ngIf="password?.errors?.['required']">La contraseña es requerida</span>
+                            <span *ngIf="password?.errors?.['minlength']">Mínimo 6 caracteres</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Rol</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-shield"></i></span>
+                        <select class="form-select" formControlName="idRol"
+                            [class.is-invalid]="idRol?.invalid && idRol?.touched">
+                            <option value="">Seleccionar rol</option>
+                            <option value="1">Administrador</option>
+                            <option value="2">Almacenista</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            El rol es requerido
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error del backend -->
+                <div class="alert alert-danger py-2" *ngIf="errorMessage">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>{{ errorMessage }}
+                </div>
+
+                <!-- Éxito -->
+                <div class="alert alert-success py-2" *ngIf="successMessage">
+                    <i class="fa-solid fa-circle-check me-2"></i>{{ successMessage }}
+                </div>
+
+                <button type="submit" class="btn btn-dark w-100 mb-3" [disabled]="loading">
+                    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                    <i *ngIf="!loading" class="fa-solid fa-user-plus me-2"></i>
+                    {{ loading ? 'Registrando...' : 'Registrar' }}
+                </button>
+
+                <div class="text-center">
+                    <small class="text-muted">¿Ya tienes cuenta?
+                        <a routerLink="/auth/login" class="text-dark fw-semibold">Inicia sesión</a>
+                    </small>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+<app-navbar></app-navbar>
+
+<div class="container-fluid p-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0"><i class="fa-solid fa-receipt"></i> Historial de movimientos</h4>
+    </div>
+
+    <!-- Filtro por tipo -->
+    <div class="mb-3">
+        <div class="btn-group">
+            <button class="btn btn-outline-dark" [class.active]="filtro === 'todos'" (click)="cambiarFiltro('todos')">Todos</button>
+            <button class="btn btn-outline-dark" [class.active]="filtro === 'entrada'" (click)="cambiarFiltro('entrada')">Entradas</button>
+            <button class="btn btn-outline-dark" [class.active]="filtro === 'salida'" (click)="cambiarFiltro('salida')">Salidas</button>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Producto</th>
+                        <th>Tipo</th>
+                        <th>Usuario</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let movimiento of historial">
+                        <td>{{ movimiento.idHistorial }}</td>
+                        <td>{{ movimiento.nombreProducto }}</td>
+                        <td>
+                            <span class="badge" [ngClass]="movimiento.tipo === 'entrada' ? 'bg-success' : 'bg-danger'">
+                                <i class="bi" [ngClass]="movimiento.tipo === 'entrada' ? 'bi-arrow-up-circle' : 'bi-arrow-down-circle'"></i>
+                                {{ movimiento.tipo | titlecase }}
+                            </span>
+                        </td>
+                        <td>{{ movimiento.nombreUsuario }}</td>
+                        <td>{{ movimiento.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+                    </tr>
+                    <tr *ngIf="historial.length === 0">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            <i class="fa-solid fa-circle-exclamation"></i> 
+                            No hay movimientos registrados
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

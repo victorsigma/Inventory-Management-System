@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" routerLink="/auth/login">GI</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <!-- Solo ADMINISTRADOR -->
+                <li class="nav-item" *ngIf="rol === 'ADMINISTRADOR'">
+                    <a class="nav-link" routerLink="/inventario" routerLinkActive="active">
+                        Inventario
+                    </a>
+                </li>
+
+                <!-- Solo ALMACENISTA -->
+                <li class="nav-item" *ngIf="rol === 'ALMACENISTA'">
+                    <a class="nav-link" routerLink="/salidas" routerLinkActive="active">
+                        Salidas
+                    </a>
+                </li>
+
+                <!-- Solo ADMINISTRADOR -->
+                <li class="nav-item" *ngIf="rol === 'ADMINISTRADOR'">
+                    <a class="nav-link" routerLink="/historial" routerLinkActive="active">
+                        Historial
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- Usuario y cerrar sesión -->
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <span class="nav-link text-light">
+                        <i class="bi bi-person-circle"></i> {{ nombre }}
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link text-danger" (click)="logout()">
+                        <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
